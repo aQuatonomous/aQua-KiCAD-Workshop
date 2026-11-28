@@ -1,0 +1,12 @@
+(version 1)
+
+# ---- U1 must stay exactly where the template put it -------------------------------
+(rule "U1 moved - put it back at X 100 / Y 92.7, back side, 180 deg"
+	(severity error)
+	(condition "A.Reference == 'U1' && (A.Position_X != 100mm || A.Position_Y != 92.7mm || A.Orientation != 180deg || A.Layer != 'B.Cu')")
+	(constraint disallow footprint))
+
+(rule "U1 is outside its home area"
+	(severity error)
+	(condition "A.Reference == 'U1' && !A.enclosedByArea('CHIP_HOME')")
+	(constraint disallow footprint))
